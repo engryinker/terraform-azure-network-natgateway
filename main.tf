@@ -7,10 +7,10 @@ module "nat_gateway" {
   version  = "0.3.2"
   for_each = var.nat_gateways
 
-  name                             = each.value.name
+  name                             = local.nat_gateways_names[each.key]
   location                         = var.location
   parent_id                        = data.azurerm_resource_group.this.id
-  tags                             = coalesce(each.value.tags, var.tags)
+  tags                             = local.nat_gateways_tags[each.key]
   enable_telemetry                 = coalesce(each.value.enable_telemetry, var.enable_telemetry)
   lock                             = each.value.lock
   sku_name                         = each.value.sku_name
